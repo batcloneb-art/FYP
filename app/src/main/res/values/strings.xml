@@ -1,0 +1,96 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">SBG Recognition</string>
+    <string name="coming_soon">Coming soon</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_checklist">Checklist</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="home_title">Identify a plant or building</string>
+    <string name="home_subtitle">Take a photo, or choose one from your gallery.</string>
+    <string name="home_offline_note">Works offline. Photos are not uploaded.</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="choose_gallery">Choose from Gallery</string>
+    <string name="no_camera_app">No camera app found</string>
+    <string name="crop_title">Frame the plant or building</string>
+    <string name="crop_failed">Could not load or crop the image. Please choose another photo.</string>
+
+    <!-- Result -->
+    <string name="title_result">Result</string>
+    <string name="photo_description">Selected photo</string>
+    <string name="reference_image_description">Reference image</string>
+    <string name="image_load_failed_title">Could not load photo</string>
+    <string name="image_load_failed">Could not load the image. Please choose another photo.</string>
+    <string name="classification_failed_title">Classification failed</string>
+    <string name="classification_failed">Could not analyse the photo. Please try again.</string>
+    <string name="possible_match">Possible match</string>
+    <string name="confidence">Confidence: %1$d%%</string>
+    <string name="match_item">%1$s (%2$d%%)</string>
+    <string name="uncertain_message">Not sure what this is. Is it one of these?</string>
+    <string name="not_recognised">Not recognised</string>
+    <string name="not_recognised_message">This photo could not be matched to a supported plant or building.</string>
+    <string name="retake_tips">Tips for a better photo:\n• Keep the plant or building in focus\n• Make sure it is well lit\n• Keep one subject clearly in the frame</string>
+    <string name="retake_photo">Retake Photo</string>
+    <string name="choose_another_photo">Choose Another Photo</string>
+    <string name="confirm">Confirm</string>
+    <string name="saved_to_history">Saved to history</string>
+    <string name="save_failed">Could not save to history</string>
+    <string name="view_info">View Info</string>
+    <string name="learn_more">Learn More</string>
+    <string name="search_web">Search the Web</string>
+    <string name="share">Share</string>
+    <string name="share_text">Possible match: %1$s, found at the Singapore Botanic Gardens.</string>
+    <string name="share_text_link">Possible match: %1$s, found at the Singapore Botanic Gardens.\n%2$s</string>
+    <string name="no_app_found">No app found to handle this</string>
+    <string name="no_link">No link available for this object</string>
+
+    <!-- Information page -->
+    <string name="title_info">Information</string>
+    <string name="info_unavailable">Information for this object is not available.</string>
+    <string name="no_reference_image">No reference image yet</string>
+    <string name="label_scientific_name">Scientific name</string>
+    <string name="label_category">Category</string>
+    <string name="label_location">Location</string>
+    <string name="label_facts">Facts</string>
+
+    <!-- History -->
+    <string name="history_empty">No identifications saved yet.\nConfirm a result to save it here.</string>
+    <string name="select">Select</string>
+    <string name="selected_count" tools:ignore="PluralsCandidate">%1$d selected</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_history_title">Delete this item?</string>
+    <string name="delete_history_message">The saved photo will also be deleted. Results you have already shared are not affected.</string>
+    <string name="delete_selected_title" tools:ignore="PluralsCandidate">Delete %1$d items?</string>
+    <string name="delete_selected_message">The saved photos will also be deleted. Results you have already shared are not affected.</string>
+    <string name="deleted">Deleted</string>
+    <string name="delete_failed">Could not delete the item</string>
+
+    <!-- Checklist -->
+    <string name="checklist_progress">%1$d of %2$d found</string>
+    <string name="checklist_none_found">Start identifying plants and buildings to fill in your checklist.</string>
+    <string name="checklist_no_objects">No plants or buildings have been added yet.</string>
+
+    <!-- Accounts -->
+    <string name="guest_title">You are using the app as a guest</string>
+    <string name="guest_message">Register to save your history and track your checklist.</string>
+    <string name="log_in">Log In</string>
+    <string name="register">Register</string>
+    <string name="email">Email address</string>
+    <string name="password">Password</string>
+    <string name="name">Name</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="privacy_consent">I agree to the Privacy Notice: my email and history are stored to provide my account (PDPA).</string>
+    <string name="error_privacy_consent">Please agree to the Privacy Notice to register</string>
+    <string name="already_registered">Already registered? Log in</string>
+    <string name="no_account_yet">No account yet? Register</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="reset_password">Reset Password</string>
+    <string name="reset_password_message">Enter your email address and we will send you a link to set a new password.</string>
+    <string name="send_reset_link">Send Reset Link</string>
+    <string name="error_required">Required</string>
+    <string name="error_email">Enter a valid email address</string>
+    <string name="error_password_length">Use at least 8 characters</string>
+    <string name="error_password_match">Passwords do not match</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lime green colour scheme (dark mode) -->
+<resources>
+    <color name="theme_primary">#A5D86B</color>
+    <color name="theme_on_primary">#1B3700</color>
+    <color name="theme_primary_container">#335A0C</color>
+    <color name="theme_on_primary_container">#C8F08F</color>
+    <color name="theme_secondary">#BFCBAD</color>
+    <color name="theme_on_secondary">#2A331E</color>
+    <color name="theme_secondary_container">#404A33</color>
+    <color name="theme_on_secondary_container">#DCE7C8</color>
+    <color name="theme_tertiary">#A0D0CB</color>
+    <color name="theme_on_tertiary">#003735</color>
+    <color name="theme_tertiary_container">#1F4E4B</color>
+    <color name="theme_on_tertiary_container">#BCECE7</color>
+    <color name="theme_background">#12140E</color>
+    <color name="theme_on_background">#E2E3D8</color>
+    <color name="theme_surface">#12140E</color>
+    <color name="theme_on_surface">#E2E3D8</color>
+    <color name="theme_surface_variant">#44483D</color>
+    <color name="theme_on_surface_variant">#C5C8BA</color>
+    <color name="theme_outline">#8F9285</color>
+    <color name="theme_outline_variant">#44483D</color>
+</resources>

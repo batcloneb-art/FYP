@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lime green colour scheme (light mode). Dark mode values are in values-night/colors.xml -->
+<resources>
+    <color name="theme_primary">#4A7C1F</color>
+    <color name="theme_on_primary">#FFFFFF</color>
+    <color name="theme_primary_container">#C8F08F</color>
+    <color name="theme_on_primary_container">#132F00</color>
+    <color name="theme_secondary">#586249</color>
+    <color name="theme_on_secondary">#FFFFFF</color>
+    <color name="theme_secondary_container">#DCE7C8</color>
+    <color name="theme_on_secondary_container">#161E0C</color>
+    <color name="theme_tertiary">#386663</color>
+    <color name="theme_on_tertiary">#FFFFFF</color>
+    <color name="theme_tertiary_container">#BCECE7</color>
+    <color name="theme_on_tertiary_container">#00201E</color>
+    <color name="theme_background">#F9FAEF</color>
+    <color name="theme_on_background">#1A1C16</color>
+    <color name="theme_surface">#F9FAEF</color>
+    <color name="theme_on_surface">#1A1C16</color>
+    <color name="theme_surface_variant">#E1E4D5</color>
+    <color name="theme_on_surface_variant">#44483D</color>
+    <color name="theme_outline">#75796C</color>
+    <color name="theme_outline_variant">#C5C8BA</color>
+</resources>
