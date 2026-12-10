@@ -37,7 +37,16 @@ public class ModelAssetsTest {
                 labels.add(trimmed);
             }
         }
-        assertEquals(14, labels.size());
+        File configFile = new File(assetsDir, "config.json");
+        assertTrue("config.json must exist in assets/", configFile.isFile());
+        String config = new String(Files.readAllBytes(configFile.toPath()), StandardCharsets.UTF_8);
+        Matcher classes = Pattern.compile("\"num_classes\"\\s*:\\s*(\\d+)").matcher(config);
+        assertTrue("config.json must give num_classes", classes.find());
+        assertEquals(Integer.parseInt(classes.group(1)), labels.size());
+        Matcher threshold = Pattern.compile("\"confidence_threshold\"\\s*:\\s*([0-9.]+)").matcher(config);
+        assertTrue("config.json must give confidence_threshold", threshold.find());
+        float value = Float.parseFloat(threshold.group(1));
+        assertTrue("Threshold must be between 0 and 1: " + value, value > 0f && value <= 1f);
 
         String json = new String(Files.readAllBytes(objectsFile.toPath()), StandardCharsets.UTF_8);
         Set<String> jsonLabels = new HashSet<>();

@@ -25,6 +25,7 @@ import com.example.imagerecognitionapp.data.Classifier;
 import com.example.imagerecognitionapp.data.GardenObject;
 import com.example.imagerecognitionapp.data.HistoryStore;
 import com.example.imagerecognitionapp.data.LiteRtClassifier;
+import com.example.imagerecognitionapp.data.ModelConfig;
 import com.example.imagerecognitionapp.data.Prediction;
 import com.example.imagerecognitionapp.ui.info.InfoActivity;
 import com.example.imagerecognitionapp.util.ImageLoader;
@@ -47,9 +48,7 @@ public class ResultActivity extends BaseActivity {
     public static final String ACTION_RETAKE = "retake";
     public static final String ACTION_CHOOSE_ANOTHER = "choose_another";
 
-    // Placeholder values, to be set during model evaluation (URS 4.4)
-    private static final float CONFIDENT_THRESHOLD = 0.70f;
-    private static final float SUGGESTION_THRESHOLD = 0.30f;
+    // Candidates below this are not worth listing under "See possible matches"
     private static final float MIN_CANDIDATE_THRESHOLD = 0.15f;
 
     private static final int PHOTO_SIZE = 1024;
@@ -101,6 +100,10 @@ public class ResultActivity extends BaseActivity {
             }
         });
         findViewById(R.id.btn_share).setOnClickListener(v -> share());
+        findViewById(R.id.btn_show_matches).setOnClickListener(v -> {
+            v.setVisibility(View.GONE);
+            showMatches(predictions);
+        });
 
         Uri imageUri = getIntent().getData();
         if (imageUri == null || imageUri.getPath() == null) {
@@ -182,16 +185,22 @@ public class ResultActivity extends BaseActivity {
         findViewById(R.id.progress).setVisibility(View.GONE);
         Prediction top = results.isEmpty() ? null : results.get(0);
 
-        if (top != null && top.confidence >= CONFIDENT_THRESHOLD) {
+        // Threshold comes with the model (assets/config.json)
+        if (top != null && top.confidence >= ModelConfig.get(this).confidenceThreshold) {
             select(top);
-        } else if (top != null && top.confidence >= SUGGESTION_THRESHOLD) {
-            showMatches(results);
         } else {
             showNotRecognised();
-            return;
+            if (top == null) {
+                return;
+            }
+            findViewById(R.id.btn_show_matches).setVisibility(View.VISIBLE);
         }
 
         if (restoreSelected >= 0 && restoreSelected < results.size()) {
+            if (findViewById(R.id.btn_show_matches).getVisibility() == View.VISIBLE) {
+                findViewById(R.id.btn_show_matches).setVisibility(View.GONE);
+                showMatches(results);
+            }
             select(results.get(restoreSelected));
             if (restoreSaved) {
                 saved = true;
@@ -261,6 +270,10 @@ public class ResultActivity extends BaseActivity {
     }
 
     private void showNotRecognised() {
+        String title = ModelConfig.get(this).unknownLabel;
+        if (!TextUtils.isEmpty(title)) {
+            ((TextView) findViewById(R.id.tv_not_recognised_title)).setText(title);
+        }
         findViewById(R.id.progress).setVisibility(View.GONE);
         findViewById(R.id.layout_not_recognised).setVisibility(View.VISIBLE);
         findViewById(R.id.layout_retry).setVisibility(View.VISIBLE);
