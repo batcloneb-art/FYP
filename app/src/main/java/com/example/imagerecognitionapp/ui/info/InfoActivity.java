@@ -50,7 +50,7 @@ public class InfoActivity extends BaseActivity {
         setField(R.id.tv_location, R.string.label_location, object.location);
         setField(R.id.tv_description, 0, object.description);
         setField(R.id.tv_facts, R.string.label_facts, object.facts);
-        showReferenceImage(object.referenceImage);
+        showReferenceImage(object.referenceImage, object.referenceCredit);
 
         findViewById(R.id.btn_learn_more).setOnClickListener(v ->
                 Links.openLearnMore(this, object.learnMoreUrl));
@@ -75,9 +75,11 @@ public class InfoActivity extends BaseActivity {
         view.setText(text);
     }
 
-    private void showReferenceImage(String path) {
+    private void showReferenceImage(String path, String credit) {
         ImageView imageView = findViewById(R.id.iv_reference);
         View noImage = findViewById(R.id.tv_no_reference);
+        TextView creditView = findViewById(R.id.tv_reference_credit);
+        creditView.setText(credit);
         if (TextUtils.isEmpty(path)) {
             imageView.setVisibility(View.GONE);
             return;
@@ -88,6 +90,8 @@ public class InfoActivity extends BaseActivity {
                 loaded -> {
                     imageView.setVisibility(loaded ? View.VISIBLE : View.GONE);
                     noImage.setVisibility(loaded ? View.GONE : View.VISIBLE);
+                    creditView.setVisibility(loaded && !TextUtils.isEmpty(credit)
+                            ? View.VISIBLE : View.GONE);
                 });
     }
 }

@@ -42,6 +42,13 @@
                     android:contentDescription="@string/reference_image_description"
                     android:scaleType="fitCenter" />
                 <TextView
+                    android:id="@+id/tv_reference_credit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+                <TextView
                     android:id="@+id/tv_no_reference"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

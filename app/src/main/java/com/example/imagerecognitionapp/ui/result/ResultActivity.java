@@ -48,7 +48,7 @@ public class ResultActivity extends BaseActivity {
     public static final String ACTION_RETAKE = "retake";
     public static final String ACTION_CHOOSE_ANOTHER = "choose_another";
 
-    // Candidates below this are not worth listing under "See possible matches"
+    // Candidates below this are not listed as possible matches
     private static final float MIN_CANDIDATE_THRESHOLD = 0.15f;
 
     private static final int PHOTO_SIZE = 1024;
@@ -100,10 +100,6 @@ public class ResultActivity extends BaseActivity {
             }
         });
         findViewById(R.id.btn_share).setOnClickListener(v -> share());
-        findViewById(R.id.btn_show_matches).setOnClickListener(v -> {
-            v.setVisibility(View.GONE);
-            showMatches(predictions);
-        });
 
         Uri imageUri = getIntent().getData();
         if (imageUri == null || imageUri.getPath() == null) {
@@ -189,18 +185,22 @@ public class ResultActivity extends BaseActivity {
         if (top != null && top.confidence >= ModelConfig.get(this).confidenceThreshold) {
             select(top);
         } else {
+            // Below the threshold: not recognised (US-05), but list any suitable
+            // candidates straight away so the user can pick one (US-04)
             showNotRecognised();
-            if (top == null) {
+            List<Prediction> candidates = new ArrayList<>();
+            for (Prediction p : results) {
+                if (p.confidence >= MIN_CANDIDATE_THRESHOLD && candidates.size() < 3) {
+                    candidates.add(p);
+                }
+            }
+            if (candidates.isEmpty()) {
                 return;
             }
-            findViewById(R.id.btn_show_matches).setVisibility(View.VISIBLE);
+            showMatches(candidates);
         }
 
         if (restoreSelected >= 0 && restoreSelected < results.size()) {
-            if (findViewById(R.id.btn_show_matches).getVisibility() == View.VISIBLE) {
-                findViewById(R.id.btn_show_matches).setVisibility(View.GONE);
-                showMatches(results);
-            }
             select(results.get(restoreSelected));
             if (restoreSaved) {
                 saved = true;
@@ -217,11 +217,7 @@ public class ResultActivity extends BaseActivity {
         list.removeAllViews();
 
         LayoutInflater inflater = getLayoutInflater();
-        for (int i = 0; i < Math.min(3, predictions.size()); i++) {
-            Prediction p = predictions.get(i);
-            if (i > 0 && p.confidence < MIN_CANDIDATE_THRESHOLD) {
-                break;
-            }
+        for (Prediction p : predictions) {
             View row = inflater.inflate(R.layout.item_match, list, false);
             ((TextView) row.findViewById(R.id.tv_title)).setText(
                     getString(R.string.match_item, p.object.name, percent(p.confidence)));
@@ -241,6 +237,8 @@ public class ResultActivity extends BaseActivity {
         GardenObject object = prediction.object;
 
         findViewById(R.id.layout_result).setVisibility(View.VISIBLE);
+        // A chosen match replaces the "Unrecognised Object" message
+        findViewById(R.id.layout_not_recognised).setVisibility(View.GONE);
         ((TextView) findViewById(R.id.tv_name)).setText(object.name);
         ((TextView) findViewById(R.id.tv_confidence)).setText(
                 getString(R.string.confidence, percent(prediction.confidence)));
@@ -253,6 +251,9 @@ public class ResultActivity extends BaseActivity {
     private void showReference(GardenObject object) {
         ImageView referenceView = findViewById(R.id.iv_reference);
         View noImage = findViewById(R.id.tv_no_reference);
+        TextView creditView = findViewById(R.id.tv_reference_credit);
+        creditView.setText(object.referenceCredit);
+        creditView.setVisibility(View.GONE);
         String path = object.referenceImage;
         if (TextUtils.isEmpty(path)) {
             referenceView.setTag(R.id.image_loader_key, null);
@@ -266,6 +267,8 @@ public class ResultActivity extends BaseActivity {
                 loaded -> {
                     referenceView.setVisibility(loaded ? View.VISIBLE : View.GONE);
                     noImage.setVisibility(loaded ? View.GONE : View.VISIBLE);
+                    creditView.setVisibility(loaded && !TextUtils.isEmpty(object.referenceCredit)
+                            ? View.VISIBLE : View.GONE);
                 });
     }
 

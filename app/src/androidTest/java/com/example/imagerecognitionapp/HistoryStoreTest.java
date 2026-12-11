@@ -90,7 +90,7 @@ public class HistoryStoreTest {
     }
 
     private static GardenObject object(String id) {
-        return new GardenObject(id, id, "", "Name " + id, "", "", "", "", "", "");
+        return new GardenObject(id, id, "", "Name " + id, "", "", "", "", "", "", "");
     }
 
     private static void deleteDir(File dir) {

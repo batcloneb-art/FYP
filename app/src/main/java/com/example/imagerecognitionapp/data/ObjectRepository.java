@@ -23,7 +23,7 @@ import java.util.List;
  *
  * Record format (all fields are strings, only id and name are required):
  * { "id", "label", "category", "name", "scientificName", "description",
- *   "location", "facts", "referenceImage", "learnMoreUrl" }
+ *   "location", "facts", "referenceImage", "referenceCredit", "learnMoreUrl" }
  */
 public final class ObjectRepository {
 
@@ -80,6 +80,7 @@ public final class ObjectRepository {
                             o.optString("location"),
                             o.optString("facts"),
                             o.optString("referenceImage"),
+                            o.optString("referenceCredit"),
                             o.optString("learnMoreUrl")));
                 } catch (JSONException e) {
                     Log.w(TAG, "Skipping malformed record at index " + i, e);

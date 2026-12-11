@@ -19,11 +19,14 @@ public class GardenObject {
     public final String facts;
     /** Path inside assets/, or empty if there is no reference image yet. */
     public final String referenceImage;
+    /** Credit shown under the reference image, e.g. photographer and licence. */
+    public final String referenceCredit;
     public final String learnMoreUrl;
 
     public GardenObject(String id, String label, String category, String name,
                         String scientificName, String description, String location,
-                        String facts, String referenceImage, String learnMoreUrl) {
+                        String facts, String referenceImage, String referenceCredit,
+                        String learnMoreUrl) {
         this.id = id;
         this.label = label;
         this.category = category;
@@ -33,6 +36,7 @@ public class GardenObject {
         this.location = location;
         this.facts = facts;
         this.referenceImage = referenceImage;
+        this.referenceCredit = referenceCredit;
         this.learnMoreUrl = learnMoreUrl;
     }
 }

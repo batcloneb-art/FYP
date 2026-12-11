@@ -59,6 +59,13 @@ public class ModelAssetsTest {
             assertTrue("objects.json is missing label: " + label, jsonLabels.contains(label));
         }
 
+        Matcher imageMatcher = Pattern.compile("\"referenceImage\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+        while (imageMatcher.find()) {
+            String image = imageMatcher.group(1);
+            assertTrue("Reference image missing from assets/: " + image,
+                    new File(assetsDir, image).isFile());
+        }
+
         Matcher urlMatcher = Pattern.compile("\"learnMoreUrl\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
         int urlCount = 0;
         while (urlMatcher.find()) {
