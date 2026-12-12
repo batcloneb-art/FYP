@@ -123,12 +123,16 @@ public class LiteRtClassifier implements Classifier {
         }
         Arrays.sort(indices, (a, b) -> Float.compare(scores[b], scores[a]));
 
+        // Labels without a record (the "other" class for non-target photos) are left out,
+        // so the list only holds real objects. Their score still counts against the others,
+        // so a photo that looks like "other" stays below the threshold.
         List<Prediction> results = new ArrayList<>();
-        int count = Math.min(MAX_RESULTS, indices.length);
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i < indices.length && results.size() < MAX_RESULTS; i++) {
             int idx = indices[i];
             GardenObject object = ObjectRepository.getByLabel(appContext, labels.get(idx));
-            results.add(new Prediction(object, scores[idx]));
+            if (object != null) {
+                results.add(new Prediction(object, scores[idx]));
+            }
         }
         return results;
     }

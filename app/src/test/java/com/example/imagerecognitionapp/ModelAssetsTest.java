@@ -18,6 +18,8 @@ import java.util.regex.Pattern;
 
 public class ModelAssetsTest {
 
+    private static final String OTHER_LABEL = "other";
+
     @Test
     public void modelAndLabelsMatchObjectsJson() throws Exception {
         File assetsDir = new File("src/main/assets");
@@ -55,7 +57,10 @@ public class ModelAssetsTest {
             jsonLabels.add(labelMatcher.group(1));
         }
 
-        for (String label : labels) {
+        // "other" is the model's class for non-target photos and has no record on purpose
+        List<String> objectLabels = new ArrayList<>(labels);
+        objectLabels.remove(OTHER_LABEL);
+        for (String label : objectLabels) {
             assertTrue("objects.json is missing label: " + label, jsonLabels.contains(label));
         }
 
@@ -73,6 +78,6 @@ public class ModelAssetsTest {
             assertTrue("Learn More URL must use https: " + url, url.startsWith("https://"));
             urlCount++;
         }
-        assertFalse("Expected curated Learn More URLs", urlCount < labels.size());
+        assertFalse("Expected curated Learn More URLs", urlCount < objectLabels.size());
     }
 }

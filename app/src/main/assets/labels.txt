@@ -6,6 +6,7 @@ kapok_tree
 lipstick_tree
 malabar_melastome
 mexican_ruellia
+other
 pagoda_flower
 philippine_ground_orchid
 saga_tree
